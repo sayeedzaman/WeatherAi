@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline — WeatherAI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="sky" id="sky"></div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◍</span>
+      <span class="brand-name">Skyline</span>
+      <span class="brand-sub">for WeatherAI</span>
+    </div>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <input type="text" id="latInput" placeholder="lat, e.g. -1.2921" inputmode="decimal" />
+      <input type="text" id="lonInput" placeholder="lon, e.g. 36.8219" inputmode="decimal" />
+      <select id="unitsSelect" aria-label="Units">
+        <option value="metric">°C</option>
+        <option value="imperial">°F</option>
+      </select>
+      <button type="submit">Get weather</button>
+      <button type="button" id="locateBtn" class="ghost" title="Detect my location from IP">Use my location</button>
+    </form>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="hero" aria-live="polite">
+      <div class="hero-empty" id="heroEmpty">
+        <p class="eyebrow">No location loaded yet</p>
+        <h1>Enter coordinates, or let WeatherAI find you by IP.</h1>
+        <p class="muted">Data, forecasts, and AI summaries below are pulled live from the WeatherAI API.</p>
+      </div>
+
+      <div class="hero-content hidden" id="heroContent">
+        <div class="hero-left">
+          <p class="eyebrow" id="placeLabel">—</p>
+          <div class="temp-row">
+            <span class="temp" id="tempValue">--</span>
+            <span class="temp-unit" id="tempUnit">°C</span>
+            <svg class="condition-icon" id="conditionIcon" viewBox="0 0 64 64"></svg>
+          </div>
+          <p class="condition-text" id="conditionText">—</p>
+          <div class="metrics" id="metrics"></div>
+        </div>
+        <div class="hero-right">
+          <p class="ai-label">AI summary</p>
+          <p class="ai-summary" id="aiSummary">—</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="forecastPanel">
+      <div class="panel-head">
+        <h2>Forecast</h2>
+        <div class="days-toggle" id="daysToggle">
+          <button data-days="3" class="active">3d</button>
+          <button data-days="7">7d</button>
+        </div>
+      </div>
+      <div class="forecast-track" id="forecastTrack">
+        <p class="muted placeholder">Forecast days will appear here once a location loads.</p>
+      </div>
+    </section>
+
+    <section class="panel usage-panel" id="usagePanel">
+      <div class="panel-head">
+        <h2>API usage this period</h2>
+        <button id="refreshUsage" class="ghost small">Refresh</button>
+      </div>
+      <div class="usage-body" id="usageBody">
+        <p class="muted placeholder">Loading usage…</p>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <p>Every screen on this page is one live call to a WeatherAI endpoint — <code>/v1/weather-geo</code>, <code>/v1/weather</code>, and <code>/v1/usage</code>. Requests are proxied through a tiny Express server so your API key never reaches the browser.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
